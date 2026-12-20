@@ -9,8 +9,25 @@ h3{font-size:24px;line-height:1.45;margin:7px 0 12px}ul{padding-left:1.2em;margi
 .data{background:#113d45;color:white;padding:26px;border-radius:14px}.data small{color:#9ce3cd}.data strong{display:block;font:600 clamp(26px,3vw,40px) system-ui;margin:14px 0;color:#fff}.data p{color:#d8eeea;font-size:15px}.data hr{border:0;border-top:1px solid #507476;margin:18px 0}.materials div{padding:11px 0;border-bottom:1px solid #d4deda}.materials b{color:#086853;margin-right:12px}.calc{display:grid;grid-template-columns:1fr 1fr;gap:36px}.calc label,.calc input{display:block;width:100%;margin:6px 0}.calc output{float:right;font-weight:bold}.result{background:#eaf4ed;padding:20px;border-radius:8px}.result strong{font-size:35px;color:#07624e}details{border-bottom:1px solid #ccd9d4;padding:14px 0}summary{font-weight:bold;cursor:pointer}details p{margin-top:9px}footer{margin:45px auto;gap:20px}footer a{white-space:nowrap}
 @media(max-width:760px){header{height:58px;font-size:14px}nav{gap:12px;font-size:13px}nav a:first-child{display:none}.hero svg{width:240px;right:-100px;opacity:.21}.hero{padding:30px 0}.hero>*:not(svg){position:relative}.hero p{max-width:100%;font-size:15px}h1{font-size:clamp(23px,6.9vw,34px)}.grid,.calc{grid-template-columns:1fr;gap:16px}.panel,.calc{padding:19px}.heading{margin:26px 0 12px}h2{font-size:21px}.heading span{font-size:12px}.row{padding:10px;gap:9px;font-size:15px}h3{font-size:21px}footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{padding:21px 0}.hero svg{width:23%;right:0}.hero h1{font-size:clamp(24px,2.35vw,33px);margin:7px 0}.hero p{max-width:78%;font-size:16px}
+#flow .heading{margin:22px 0 12px}.flow{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:36px}
+.phase{display:flex;flex-direction:column;border-radius:12px;background:#e6ede9;position:relative;padding:0 10px 10px}
+.phase h3{font-size:18px;margin:12px 6px;display:flex;align-items:center;gap:10px}
+.phase h3 small{font-size:12px;letter-spacing:.5px}
+.phase+.phase:before{content:'→';position:absolute;left:-31px;top:1px;color:#08715f;font:bold 25px/48px system-ui}
+.phase:nth-child(2){background:#d5eae2}
+.node{background:#fff;border-radius:8px;flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 15px;line-height:1.5;box-shadow:0 1px 2px #12352b0d}
+.node b{display:flex;align-items:center;gap:8px;font-size:17px}
+.node b:before{content:attr(data-n);font:700 13px/26px Consolas,monospace;background:#0b6556;color:white;text-align:center;width:26px;border-radius:50%}
+.node p{font-size:15px;margin-top:5px;color:#294847}.node em{font:600 12px system-ui;color:#735012;background:#fff0cd;border-radius:4px;padding:2px 5px}
+.link{text-align:center;font-size:13px;font-weight:bold;color:#106356;line-height:29px}.link:before{content:'↓  '}
+.takeaway{margin-top:12px;background:#113d45;color:white;padding:13px 20px;border-radius:9px;display:flex;align-items:center;gap:20px}
+.takeaway b{color:#ffdc93;white-space:nowrap}
+@media(max-width:920px){.flow{grid-template-columns:1fr;gap:26px}.phase+.phase:before{content:'↓';top:-27px;left:48%;line-height:26px;font-size:20px}.phase{padding:0 7px 7px}.phase h3{margin:7px;font-size:16px}.node{padding:8px 11px}.node b{font-size:16px}.node p{font-size:14px;margin-top:2px}.link{line-height:23px}.hero svg{display:none}.hero p{max-width:none;font-size:14px}.hero h1{font-size:clamp(21px,5.9vw,27px);text-wrap:balance}.hero{padding:15px 0}.takeaway{display:block;font-size:15px;padding:12px}.takeaway b{display:block}#flow .heading{margin:14px 0 8px}header b{white-space:nowrap}nav{gap:8px}}
+@media(max-width:480px){.hero h1 span{display:block}header i{display:none}#flow .heading span{font-size:11px}}
+@media(max-width:355px){nav a:nth-child(2){display:none}}
 </style>
-<header id="top"><b><i></i>半導體產業全球視野</b><nav><a href="#map">七棒架構</a><a href="#az">四類物料</a><a href="#sim">斷供試算</a><a href="#qa">快問快答</a></nav></header>
+<header id="top"><b><i></i>半導體產業全球視野</b><nav><a href="#map">逐棒詳解</a><a href="#az">四類物料</a><a href="#sim">斷供試算</a><a href="#qa">快問快答</a></nav></header>
 <div class="banner"><div class="hero">
 <svg viewBox="0 0 500 340" aria-hidden="true">
 <defs>
@@ -21,10 +38,36 @@ h3{font-size:24px;line-height:1.45;margin:7px 0 12px}ul{padding-left:1.2em;margi
 <g transform="translate(248 166) rotate(-18) scale(1.18 .82)"><circle cy="15" r="155" stroke="#5eb8a6" fill="#08252d"/><circle cy="8" r="155" stroke="#b5f8dd" fill="#0d5154"/><use href="#disc" transform="rotate(-18)"/></g>
 <path d="M304 107L367 44H473M193 247L143 297H36" fill="none" stroke="#ffda8f"/><g fill="#ffda8f"><circle cx="473" cy="44" r="4"/><circle cx="36" cy="297" r="4"/></g></svg>
 <div class="label">第六組　/　期末報告導讀</div>
-<h1>台積電海外布局下的<br>供應鏈在地化與韌性策略</h1>
-<p>晶圓廠移到海外，哪些供應商也該跟著去？以亞利桑那為例，耗材與維修服務可先在地化，難以替代的物料則要預留跨區備援與庫存。</p></div></div>
+<h1>台積電海外布局下的<span>供應鏈在地化與韌性策略</span></h1>
+<p>海外晶圓廠該把哪些供應留在當地，哪些要跨區備援，才能兼顧成本、品質與穩定供貨？</p></div></div>
 <main>
-<section id="map"><div class="heading"><h2>七棒報告架構</h2><span>選一棒，看論點與交接</span></div>
+<section id="flow" aria-labelledby="flowtitle">
+<div class="heading"><h2 id="flowtitle">七棒報告架構圖</h2><span>從海外設廠到採購決策</span></div>
+<div class="flow">
+<div class="phase">
+<h3><small>01–02</small> 為什麼要看供應鏈？</h3>
+<div class="node"><b data-n="01">海外設廠的盲點</b><p>晶圓廠分散到多國，關鍵物料卻可能仍來自同一個供應源。</p></div>
+<div class="link">各地能靠什麼支撐生產？</div>
+<div class="node"><b data-n="02">美、日、德布局比較</b><p>美國靠近先進製程客戶，日本有材料聚落，德國重車用與工業。接下來聚焦美國亞利桑那廠。</p></div>
+</div>
+<div class="phase">
+<h3><small>03–05</small> 亞利桑那廠能撐多久？</h3>
+<div class="node"><b data-n="03">盤點四類物料<em>主講</em></b><p>耗材與備品維修可先在地化，先進矽晶圓和光阻仍有認證與技術門檻。</p></div>
+<div class="link">如果補貨中斷呢？</div>
+<div class="node"><b data-n="04">估算斷供風險<em>案例提案</em></b><p>瑞薩火災後第 29 天復產，第 97 天才恢復全部產能。評估缺口要看完整恢復期。</p></div>
+<div class="link">庫存能撐到恢復嗎？</div>
+<div class="node"><b data-n="05">試算跨區備援</b><p>以密封圈為例，庫存 700 個、日需 100 個。每天補 60 個，就能從 7 天撐到 17.5 天。</p></div>
+</div>
+<div class="phase">
+<h3><small>06–07</small> 備援預算該花在哪裡？</h3>
+<div class="node"><b data-n="06">決定備援優先順序</b><p>先按供應風險與獲利影響分級。若兩地會一起受災、復原又慢，優先找獨立來源。</p></div>
+<div class="link">怎麼知道備援夠不夠？</div>
+<div class="node"><b data-n="07">用切換時間驗證策略<em>建議</em></b><p>若第 20 天才恢復正常供應，還差 2.5 天。每天缺 40 個，就得多備 100 個或加快切換。</p></div>
+</div>
+</div>
+<div class="takeaway"><b>一句話結論</b>能就近供應的品項先在地化，難替代的品項要找獨立備援，再用庫存補足切換期間的缺口。</div>
+</section>
+<section id="map"><div class="heading"><h2>逐棒詳解</h2><span>選一棒，看論點與交接</span></div>
 <div class="grid"><div id="list"></div><article id="panel" class="panel"><div id="body" aria-live="polite"></div><div id="pass" class="pass"></div><div class="ctrl"><button id="prev">← 上一棒</button><a id="jump"></a><button id="next">下一棒 →</button></div></article></div></section>
 <section id="az"><div class="heading"><h2>亞利桑那的四類物料</h2><span>第 3 棒深入看</span></div>
 <div class="grid"><div class="data"><small>海外間接原物料在地採購比例</small><strong>35.6% → 52.5%</strong><p>2025 年實績到 2030 年目標，還差 16.9 個百分點。</p><hr><p>海外五地合計，排除德勒斯登。只計化學品、氣體、製程耗材等間接原物料，不能用來推算亞利桑那單廠的自給率。</p></div>
